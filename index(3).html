@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHESSTAND</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+:root{--bg:#09070d;--panel:#15101b;--panel2:#201525;--line:#553047;--red:#a52d55;--purple:#7650a5;--gold:#e2b95c;--text:#f2eaf3;--muted:#a99aaa;--light:#e6d9ce;--dark:#574252}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#281326 0,#100b15 45%,#08070b 100%);color:var(--text);font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#291523,#17101d);padding:12px 18px;letter-spacing:1px;text-transform:uppercase;transition:.18s}
+button:hover{border-color:#b14a72;filter:brightness(1.2)}button:disabled{opacity:.35;cursor:not-allowed}
+.hidden{display:none!important}.screen{min-height:100vh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand{text-align:center;margin-bottom:38px}.brand .chess{font-size:clamp(46px,12vw,88px);letter-spacing:12px;font-weight:bold;text-shadow:0 0 24px #a52d5570}.brand .stands{font-family:Impact, sans-serif;font-size:clamp(27px,7vw,46px);letter-spacing:8px;color:#c47aa5;text-shadow:3px 3px #4e1b4a,-2px -2px #8f3155;transform:skew(-8deg)}
+.rule{width:min(360px,85vw);height:1px;background:linear-gradient(90deg,transparent,#9c456b,transparent);margin:18px auto}
+.menu{display:flex;flex-direction:column;gap:14px;width:min(300px,85vw)}.menu button{font-size:18px;padding:17px}
+.panel{width:min(760px,100%);background:#100c15dd;border:1px solid var(--line);padding:22px;box-shadow:0 20px 70px #0009}
+h2{font-weight:normal;letter-spacing:4px;text-align:center;margin:0 0 20px}.sub{color:var(--muted);font:13px Arial,sans-serif;line-height:1.5;text-align:center}
+.stand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.stand-card{min-height:130px;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#241525,#100d16)}.stand-card.selected{border:1px solid var(--gold);box-shadow:0 0 18px #e2b95c35}.stand-card b{font-size:17px}.stand-card small{color:var(--muted);font:12px Arial,sans-serif}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.game{width:min(680px,100%);margin:auto}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.turn{color:#e6c6d9;font:13px Arial,sans-serif}.board{width:min( min(88vw,560px), calc(100vw - 32px));aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #392333;box-shadow:0 12px 40px #0009;margin:auto;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,7vw,49px);user-select:none;cursor:pointer;color:#211721}.sq.light{background:#d9c8b9}.sq.dark{background:#594454}.sq.selected{outline:4px solid var(--gold);outline-offset:-4px;z-index:2}.sq.last{box-shadow:inset 0 0 0 4px #d6b45c80}.sq.check{background:#b84b58}.sq .dot{position:absolute;width:24%;height:24%;border-radius:50%;background:#291d29a6}.sq.capture:after{content:"";position:absolute;inset:5%;border:4px solid #a93c5a;border-radius:50%}.piece{position:relative;z-index:1;filter:drop-shadow(1px 2px 1px #0008)}.piece.white{color:#fff7e9;text-shadow:0 1px 2px #332}.piece.black{color:#211824;text-shadow:0 1px 1px #fff5}
+.stand-piece{font-family:Arial,sans-serif;font-weight:900;font-size:clamp(9px,2.1vw,15px);letter-spacing:-1px;line-height:1.05;text-align:center;padding:5px;border-radius:9px;border:2px solid currentColor;max-width:90%;text-shadow:none;box-shadow:0 0 13px currentColor}.aura{filter:drop-shadow(0 0 7px #f4c85d) drop-shadow(0 0 14px #f4c85d)!important}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}.controls button{font-size:11px;padding:10px}.status{text-align:center;min-height:24px;color:#d9c5d6;font:13px Arial,sans-serif;margin:10px}.ability{border-color:#98723e;background:linear-gradient(135deg,#3b2a1a,#20151a)}.note{font:12px Arial,sans-serif;color:var(--muted);text-align:center;line-height:1.5;margin:12px 0}
+input{background:#0d0911;border:1px solid var(--line);padding:12px;color:white;width:100%;margin:8px 0}
+.back{align-self:flex-start;margin-bottom:18px}
+@media(min-width:650px){.game-layout{display:grid;grid-template-columns:1fr 180px;gap:18px;align-items:center}.side{border-left:1px solid var(--line);padding-left:15px}.board{width:min( min(62vw,560px), calc(100vw - 32px))}}
+</style></head>
+<body>
+<section id="home" class="screen">
+ <div class="brand"><div class="chess">CHESS</div><div class="rule"></div><div class="stands">STANDS</div></div>
+ <div class="menu"><button onclick="show('stands')">STANDS</button><button onclick="show('play')">PLAY</button></div>
+ <p class="note">A chess battle beyond time.</p>
+</section>
+<section id="stands" class="screen hidden"><button class="back" onclick="show('home')">← BACK</button><div class="panel"><h2>CHOOSE YOUR STAND</h2><p class="sub">Стенд меняет внешний вид только твоего короля.</p><div id="standGrid" class="stand-grid"></div><div class="row"><button onclick="show('home')">DONE</button></div></div></section>
+<section id="play" class="screen hidden"><button class="back" onclick="show('home')">← BACK</button><div class="panel"><h2>PLAY</h2><div class="menu" style="margin:auto"><button onclick="startGame('bot')">VS BOT</button><button onclick="show('friends')">FRIENDS</button></div><p class="note">VS BOT — локальная партия против компьютера.<br>FRIENDS — интерфейс комнаты; для настоящей игры онлайн нужно подключить сервер.</p></div></section>
+<section id="friends" class="screen hidden"><button class="back" onclick="show('play')">← BACK</button><div class="panel"><h2>FRIENDS</h2><p class="sub">Онлайн-комнаты пока не подключены к серверу.</p><button style="width:100%" onclick="makeRoom()">CREATE ROOM CODE</button><div id="roomOut" class="status"></div><input id="roomCode" placeholder="Введите код комнаты"><button style="width:100%" onclick="joinRoom()">JOIN ROOM</button><p class="note">Когда будет подключён Supabase, здесь появятся приглашения и синхронизация ходов между устройствами.</p></div></section>
+<section id="game" class="screen hidden"><div class="game">
+ <div class="game-top"><button onclick="show('play')">← MENU</button><div id="turn" class="turn">Ход белых</div><button onclick="resetGame()">RESTART</button></div>
+ <div class="game-layout"><div><div id="board" class="board"></div><div id="status" class="status">Выбери фигуру.</div></div>
+ <aside class="side"><h2 style="font-size:18px">BATTLE</h2><p id="myStand" class="sub"></p><p id="botStand" class="sub"></p><button id="abilityBtn" class="ability" style="width:100%" onclick="activateAbility()">ABILITY</button><button style="width:100%;margin-top:8px" onclick="undo()">UNDO</button><button style="width:100%;margin-top:8px" onclick="flipBoard()">FLIP BOARD</button><p class="note">Способности расходуют ход, кроме пассивного Epitaph.</p></aside></div>
+</div></section>
+<script>
+const STANDS=[
+ {name:'The World',desc:'Два последовательных обычных хода.',color:'#e4bd53'},
+ {name:'Crazy Diamond',desc:'Возвращает одну потерянную фигуру.',color:'#6db9d8'},
+ {name:'Killer Queen',desc:'Устанавливает одну мину.',color:'#d99bb5'},
+ {name:'King Crimson',desc:'Epitaph + перемещение фигуры соперника.',color:'#bd6a69'},
+ {name:'The Hand',desc:'Шаг королём и стирание линии из 4 клеток.',color:'#8b83c7'}
+];
+let selectedStand=0, game, mode='bot', selected=null, legal=[], flipped=false, pending=null, cooldown=[0,0], abilityUsed=[false,false], doubleMove=0, mine=null, mineTTL=0, grave=[[],[]], lastMove=null, history=[], botStand=0, busy=false;
+const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function renderStands(){standGrid.innerHTML='';STANDS.forEach((s,i)=>{let b=document.createElement('button');b.className='stand-card'+(i===selectedStand?' selected':'');b.innerHTML=`<b>${s.name}</b><small>${s.desc}</small>`;b.onclick=()=>{selectedStand=i;renderStands()};standGrid.appendChild(b)})}
+function startGame(m){mode=m;game=new Chess();selected=null;legal=[];flipped=false;cooldown=[0,0];abilityUsed=[false,false];doubleMove=0;mine=null;mineTTL=0;grave=[[],[]];lastMove=null;history=[];botStand=Math.floor(Math.random()*5);show('game');myStand.textContent='Твой стенд: '+STANDS[selectedStand].name;botStandEl.textContent='Стенд соперника: '+STANDS[botStand].name;render();setStatus('Выбери фигуру.')}
+const botStandEl=document.getElementById('botStand');
+function currentStand(){return game.turn()==='w'?selectedStand:botStand}
+function render(){board.innerHTML='';let files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';let checkSq=game.in_check()?findKing(game.turn()):null;
+ for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){let sq=files[fi]+ranks[ri],p=game.get(sq),el=document.createElement('div');let light=((files.charCodeAt(fi)-97)+(parseInt(ranks[ri])-1))%2===1;el.className='sq '+(light?'light':'dark');if(selected===sq)el.classList.add('selected');if(lastMove&&(lastMove.from===sq||lastMove.to===sq))el.classList.add('last');if(checkSq===sq)el.classList.add('check');if(legal.some(x=>x.to===sq)){if(p)el.classList.add('capture');else{let d=document.createElement('i');d.className='dot';el.appendChild(d)}}
+ if(p){let key=p.color+p.type;let isKing=p.type==='k';if(isKing){let stand=p.color==='w'?selectedStand:botStand;let names=['WORLD','DIAMOND','K.QUEEN','CRIMSON','THE HAND'];let span=document.createElement('span');span.className='stand-piece '+(p.color==='w'?'white':'black')+(abilityUsed[p.color==='w'?0:1]?' aura':'');span.style.color=STANDS[stand].color;span.textContent=names[stand];el.appendChild(span)}else{let span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=symbols[key];el.appendChild(span)}}
+ el.onclick=()=>tap(sq);board.appendChild(el)}
+ turn.textContent=game.turn()==='w'?'Ход белых':'Ход чёрных';abilityBtn.textContent=`ABILITY · ${STANDS[currentStand()].name}`;abilityBtn.disabled=game.game_over()||busy||cooldown[game.turn()==='w'?0:1]>0||pending!==null;
+}
+function findKing(c){let b=game.board();for(let r=0;r<8;r++)for(let f=0;f<8;f++)if(b[r][f]&&b[r][f].type==='k'&&b[r][f].color===c)return 'abcdefgh'[f]+(8-r);return null}
+function setStatus(s){status.textContent=s}
+function tap(sq){if(game.game_over()||busy)return;if(pending){handlePending(sq);return}let p=game.get(sq);
+ if(selected&&legal.some(m=>m.to===sq)){doMove(selected,sq);return}
+ if(p&&p.color===game.turn()){selected=sq;legal=game.moves({square:sq,verbose:true});render();if(currentStand()===3&&game.turn()==='w')setStatus('Epitaph: подсвечены возможные ходы выбранной фигуры соперника только при его ходе.');return}
+ selected=null;legal=[];render()}
+function doMove(from,to,extra={}){let p=game.get(from);if(!p)return;let move=game.move({from,to,promotion:'q'});if(!move){setStatus('Недопустимый ход.');return}
+ lastMove={from,to};selected=null;legal=[];history.push({fen:game.fen(),grave:JSON.parse(JSON.stringify(grave)),mine:mine?{...mine}:null,cooldown:[...cooldown],doubleMove});
+ if(mine&&p.color!==mine.color&&to===mine.square){game.remove(to);mine=null;setStatus('Мина Killer Queen сработала!');}
+ else if(mine&&p.color!==mine.color&&move.captured&&move.to===mine.square){mine=null;setStatus('Мина взорвала атакующую фигуру.');}
+ if(doubleMove>0&&p.color==='w'){doubleMove--;if(doubleMove===0)endTurnCooldown();}else if(doubleMove>0&&p.color==='b'){doubleMove--;if(doubleMove===0)endTurnCooldown();}else endTurnCooldown();
+ if(game.in_checkmate())setStatus('МАТ! '+(game.turn()==='w'?'Чёрные':'Белые')+' победили.');else if(game.in_draw())setStatus('Ничья.');else if(game.in_check())setStatus('ШАХ!');else setStatus('Ход выполнен.');
+ render();if(mode==='bot'&&game.turn()==='b'&&!game.game_over())setTimeout(botMove,500)}
+function endTurnCooldown(){let idx=game.turn()==='w'?1:0; if(cooldown[idx]>0)cooldown[idx]--;if(mine&&game.turn()!==mine.color){mineTTL--;if(mineTTL<=0)mine=null}}
+function activateAbility(){if(game.game_over()||busy)return;let idx=game.turn()==='w'?0:1,stand=currentStand();if(cooldown[idx]>0){setStatus('Способность перезаряжается.');return}
+ if(stand===0){doubleMove=2;abilityUsed[idx]=true;cooldown[idx]=4;setStatus('The World: сделай два обычных хода подряд.');render();return}
+ if(stand===1){let lost=grave[idx];if(!lost.length){setStatus('Пока нет потерянных фигур для восстановления.');return}pending={type:'revive',piece:lost[lost.length-1],origin:lost[lost.length-1].square};setStatus('Crazy Diamond: выбери свободную клетку для возвращения фигуры.');render();return}
+ if(stand===2){pending={type:'mine'};setStatus('Killer Queen: нажми пустую клетку или свою фигуру для установки мины.');render();return}
+ if(stand===3){pending={type:'crimson'};setStatus('King Crimson: выбери фигуру соперника (не короля), затем её допустимую клетку.');render();return}
+ if(stand===4){pending={type:'hand'};setStatus('The Hand: выбери соседнюю клетку для шага королём.');render();return}}
+function handlePending(sq){let idx=game.turn()==='w'?0:1,p=game.get(sq);
+ if(pending.type==='mine'){if((p&&p.color!==game.turn())||(!p&&game.get(sq))){return}mine={square:sq,color:game.turn(),onPiece:!!p};mineTTL=2;finishAbility(5,'Killer Queen: мина установлена.');return}
+ if(pending.type==='revive'){let origin=pending.origin,opts=[origin,...neighbors(origin)].filter(x=>!game.get(x));if(!opts.includes(sq)){setStatus('Выбери свободную клетку рядом с местом потери фигуры.');return}let piece=pending.piece;game.put({type:piece.type,color:game.turn()},sq);grave[idx].pop();finishAbility(5,'Crazy Diamond восстановил фигуру.');return}
+ if(pending.type==='crimson'){if(!pending.from){if(!p||p.color===game.turn()||p.type==='k'){setStatus('Выбери фигуру соперника, но не короля.');return}pending.from=sq;pending.moves=game.moves({square:sq,verbose:true}).map(m=>m.to);setStatus('Выбери клетку назначения из легальных ходов фигуры.');render();return}else{if(!pending.moves.includes(sq)){setStatus('Эта клетка недоступна.');return}let from=pending.from;let target=game.get(from);game.remove(from);game.put(target,sq);if(game.in_check(target.color)){game.remove(sq);game.put(target,from);setStatus('Такой ход оставит короля под шахом.');return}finishAbility(4,'King Crimson изменил положение фигуры.');return}}
+ if(pending.type==='hand'){let k=findKing(game.turn());if(!neighbors(k).includes(sq)){setStatus('Король может шагнуть только на соседнюю клетку.');return}let king=game.get(k);game.remove(k);game.put(king,sq);if(game.in_check(game.turn())){game.remove(sq);game.put(king,k);setStatus('Нельзя оставлять своего короля под шахом.');return}
+ let dir=[Math.sign(sq.charCodeAt(0)-k.charCodeAt(0)),Math.sign(Number(sq[1])-Number(k[1]))];let cur=sq;for(let i=0;i<4;i++){cur=String.fromCharCode(cur.charCodeAt(0)+dir[0])+(Number(cur[1])+dir[1]);if(!game.get(cur))continue;let victim=game.get(cur);if(victim.color!==game.turn()&&victim.type!=='k'){game.remove(cur)}}finishAbility(3,'The Hand стёр вражеские фигуры на линии.');}}
+function neighbors(s){let out=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;let f=s.charCodeAt(0)-97+dx,r=Number(s[1])+dy;if(f>=0&&f<8&&r>=1&&r<=8)out.push(String.fromCharCode(97+f)+r)}return out}
+function finishAbility(cd,msg){let idx=game.turn()==='w'?0:1;pending=null;cooldown[idx]=cd;abilityUsed[idx]=true;history.push({fen:game.fen(),grave:JSON.parse(JSON.stringify(grave)),mine:mine?{...mine}:null,cooldown:[...cooldown],doubleMove});game._turn=game.turn()==='w'?'b':'w';selected=null;legal=[];setStatus(msg);render();if(mode==='bot'&&game.turn()==='b')setTimeout(botMove,500)}
+function botMove(){if(game.game_over()||game.turn()!=='b')return;busy=true;let moves=game.moves({verbose:true});if(!moves.length){busy=false;return}
+ // Простая оценка: предпочитать взятия и шахи, иначе случайный легальный ход.
+ let vals={p:1,n:3,b:3,r:5,q:9,k:100};moves.sort((a,b)=>((b.captured?vals[b.captured]:0)+(b.flags.includes('c')?2:0))-((a.captured?vals[a.captured]:0)+(a.flags.includes('c')?2:0)));
+ let top=moves.slice(0,Math.min(5,moves.length));let m=top[Math.floor(Math.random()*top.length)];busy=false;doMove(m.from,m.to)}
+function undo(){if(!history.length)return;let h=history.pop();game.load(h.fen);grave=h.grave;mine=h.mine;cooldown=h.cooldown;doubleMove=h.doubleMove;selected=null;legal=[];setStatus('Последний ход отменён.');render()}
+function resetGame(){startGame(mode)}
+function flipBoard(){flipped=!flipped;render()}
+function makeRoom(){let code=Math.random().toString(36).slice(2,7).toUpperCase();roomOut.textContent='Код комнаты (пока локальный): '+code}
+function joinRoom(){let c=roomCode.value.trim();roomOut.textContent=c?'Код '+c+' принят интерфейсом. Онлайн-соединение ещё не подключено.':'Введи код комнаты.'}
+renderStands();
+</script></body></html>
